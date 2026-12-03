@@ -1,0 +1,11 @@
+.env
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.vs/
+backups/
+data/postgres/
+data/redis/
+data/minio/
+data/uploads/

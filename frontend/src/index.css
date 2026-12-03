@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f0f2f5;
+  --panel: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --hover: #f3f4f6;
+  --primary: #0084ff;
+  --soft: #e7f3ff;
+  --bubble-received: #f0f2f5;
+  --bubble-received-text: #111827;
+  --danger: #e11d48;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #18191a;
+  --panel: #242526;
+  --text: #e4e6eb;
+  --muted: #b0b3b8;
+  --line: #3e4042;
+  --hover: #3a3b3c;
+  --soft: #263951;
+  --bubble-received: #3a3b3c;
+  --bubble-received-text: #e4e6eb;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.scroll::-webkit-scrollbar { width: 8px; }
+.scroll::-webkit-scrollbar-thumb { background: #c5c9d1; border-radius: 99px; }
+html.dark .scroll::-webkit-scrollbar-thumb { background: #555; }
+.rise { animation: rise .16s ease; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.mention { color: var(--primary); font-weight: 650; }
