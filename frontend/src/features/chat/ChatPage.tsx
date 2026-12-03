@@ -210,6 +210,21 @@ function renderContent(content: string, members: Member[], nicknames: Record<str
   });
 }
 
+async function copyText(value: string) {
+  if (navigator.clipboard?.writeText && window.isSecureContext) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+  const area = document.createElement("textarea");
+  area.value = value;
+  area.style.position = "fixed";
+  area.style.left = "-9999px";
+  document.body.appendChild(area);
+  area.select();
+  document.execCommand("copy");
+  area.remove();
+}
+
 function MessageMenu({ message, mine, onClose, onForward, onReaders }: { message: Message; mine: boolean; onClose: () => void; onForward: () => void; onReaders: () => void }) {
   async function run(action: () => Promise<void>) {
     await action();
@@ -219,7 +234,7 @@ function MessageMenu({ message, mine, onClose, onForward, onReaders }: { message
     <div className="absolute z-20 mt-1 w-48 rounded-xl bg-[var(--panel)] p-1 text-sm shadow-[var(--shadow)]">
       <button className={`${quietButton} block w-full text-left`} onClick={() => { window.dispatchEvent(new CustomEvent("ic-reply", { detail: message })); onClose(); }}>Trả lời</button>
       <button className={`${quietButton} block w-full text-left`} onClick={onForward}>Chuyển tiếp</button>
-      <button className={`${quietButton} block w-full text-left`} onClick={() => void navigator.clipboard.writeText(message.content || "").then(onClose)}>Sao chép</button>
+      <button className={`${quietButton} block w-full text-left`} onClick={() => void copyText(message.content || "").then(onClose)}>Sao chép</button>
       {mine && message.type === "Text" && <button className={`${quietButton} block w-full text-left`} onClick={() => { window.dispatchEvent(new CustomEvent("ic-edit", { detail: message })); onClose(); }}>Sửa</button>}
       {mine && <button className={`${quietButton} block w-full text-left`} onClick={() => void run(() => api(`/api/messages/${message.id}/unsend`, { method: "POST" }))}>Thu hồi</button>}
       <button className={`${quietButton} block w-full text-left`} onClick={() => void run(() => api(`/api/messages/${message.id}`, { method: "DELETE" }))}>Xóa phía tôi</button>

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { api, apiJson, session } from "./api";
+import { newId } from "./id";
 import { notifyIncoming, setSystemName, setUnread } from "./notify";
 import type {
   AuthResponse,
@@ -86,7 +87,7 @@ export const useUi = create<UiState>((set) => ({
     set({ menu });
   },
   toast: (text) => {
-    const id = crypto.randomUUID();
+    const id = newId();
     set((state) => ({ toasts: [...state.toasts, { id, text }] }));
     window.setTimeout(() => set((state) => ({ toasts: state.toasts.filter((item) => item.id !== id) })), 3200);
   }
@@ -184,7 +185,7 @@ export const useChat = create<ChatState>((set, get) => ({
     const id = get().activeId;
     if (!id) return;
     const me = useAuth.getState().me;
-    const clientMessageId = crypto.randomUUID();
+    const clientMessageId = newId();
     const optimistic: Message = {
       id: clientMessageId,
       conversationId: id,

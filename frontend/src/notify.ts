@@ -1,10 +1,11 @@
+import { newId } from "./id";
 import type { NotificationSettings } from "./types";
 
 let audio: AudioContext | null = null;
 let baseFavicon = "/favicon.svg";
 let systemName = "Internal Connect";
 let unread = 0;
-const tabId = crypto.randomUUID();
+const tabId = newId();
 
 export function unlockAudio() {
   audio ??= new AudioContext();
